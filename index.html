@@ -22,8 +22,10 @@ h1 em{font-style:normal}.pick.on:after{z-index:1}</style>
 <body class="home"><img id="scene" alt="" src="hero.jpg"><header><button class="brand" onclick="home()"><svg viewBox="0 0 60 44"><path d="M0 4h19l11 22L41 4h19l-7 8h-8L30 41 15 12H7zm9 12h5l9 18zm42 0h-5l-9 18zM24 5h12l-6 13z"/></svg>OPERATION NALONG</button><nav><button id="vote" onclick="home()">VOTE</button><button id="res" onclick="results()">RESULTS <b id="count"></b></button></nav></header><main id="app"></main><footer><span id="status">● &nbsp; Test mode · Votes stay in this browser only.</span><strong>ARK &nbsp; // &nbsp; SPECIAL OPERATIONS</strong></footer><div id="fx"></div><script>const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const fighters=['Red Vanguard','Neko Sniper','Sleepy Tactician','Masked Rogue','Idol Gunner','Crimson Ace','Snack Medic','Party Bomber']
 const quips=['Charges at the buffet.','Can spot the last dumpling from orbit.','Wake me when the cake lands.','Disappears before the dishes.','Turns every toast into karaoke.','Takes the spicy challenge personally.','Revives allies with emergency fries.','Confetti first. Questions later.']
-const food=['Japanese','Mexican','Burger','BBQ','Pizza','Korean','Thai','Indian','Other']
-const slogans=['Itadakimasu!','Taco no jutsu','Two hands, no shame','Giant manga meat','The power of cheese','Kimchi, final form','Spice level: regret','Naan shall pass','Name your craving']
+const food=['Japanese','Mexican','Burger','BBQ','Pizza','Korean','Thai','Indian','Other','Veggie']
+/* Saved votes use these numbers, so new foods go last; menu is the order on screen. */
+const menu=[0,1,2,3,4,5,6,7,9,8]
+const slogans=['Itadakimasu!','Taco no jutsu','Two hands, no shame','Giant manga meat','The power of cheese','Kimchi, final form','Spice level: regret','Naan shall pass','Name your craving','Plants strike back']
 const places=[
 ["Pabu Izakaya|SF · Financial District · Izakaya & sushi","Okane|SF · SoMa · Casual izakaya","Sushi Hon|SF · Mission · Sushi","Mokutanya|Burlingame · Semi-private rooms"],
 ["Tropisueño|SF · SoMa · Tacos & cocktails","Flores|SF · Cow Hollow · Regional Mexican","Los Moles|Emeryville · Mole specialties","El Buen Comer|SF · Mission · Homestyle stews"],
@@ -32,7 +34,8 @@ const places=[
 ["Tony's Pizza Napoletana|SF · North Beach · Multiple styles","Zachary's Chicago Pizza|Oakland · College Avenue · Deep dish","Square Pie Guys|SF & Oakland · Crispy square pies","A Slice of New York|San Jose · New York slices"],
 ["Han Il Kwan|SF · Richmond · BBQ and classics","San Ho Won|SF · Mission · Book ahead","Ohgane|Oakland · Broadway · BBQ","10 Butchers|Sunnyvale · Tableside grilling"],
 ["Farmhouse Kitchen|Oakland · Jack London Square · Festive Thai","Kin Khao|SF · Union Square · Inventive Thai","Nari|SF · Japantown · Dinner","Prik Hom|San Francisco · Modern Thai"],
-["ROOH|SF · SoMa · Indian & cocktails","Tiya|SF · Marina · Modern Indian","Amber India|San Francisco · North Indian","Ajanta|Berkeley · Regional Indian"],[]]
+["ROOH|SF · SoMa · Indian & cocktails","Tiya|SF · Marina · Modern Indian","Amber India|San Francisco · North Indian","Ajanta|Berkeley · Regional Indian"],[],
+["Greens|SF · Fort Mason · Vegetarian with bay views","Shizen|SF · Mission · Vegan sushi & izakaya","Wildseed|SF · Cow Hollow · Lively vegan","Millennium|Oakland · Rockridge · Vegan"]]
 const days=Array.from({length:18},(_,i)=>new Date(2027,0,16+7*Math.floor(i/2)+i%2)),months=['January','February','March'],meal=['Lunch','Dinner']
 const date=i=>days[i].toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),slot=i=>date(i>>1)+' · '+meal[i%2]
 const key='operation-nalong-v1'
@@ -55,7 +58,7 @@ function show(html,mode=''){
 document.body.className=mode;view=mode||'quiz';$('count').textContent=votes.length;$('vote').className=mode==='results'?'':'active';$('res').className=mode==='results'?'active':''
 $('app').innerHTML=mode==='home'?html:'<section>'+html+'</section>';window.scrollTo(0,0)}
 function home(){show(`<div class="hero"><div class="tag">Special event &nbsp; &#47;&#47; &nbsp; 2027</div><h1>NALONG’S<br><em>BIRTHDAY</em></h1><p>Commander, a giant cake has breached the perimeter. Pick your free weekends and choose where the squad eats before it strikes.</p><button class="cta" onclick="start(last)">${votes[last]?'Change my vote':'Start mission'} <span>❯❯❯</span></button><button class="link" onclick="results()">View results &nbsp; ↗</button>${votes[last]?'<button class="link" onclick="start()">Vote as someone else</button>':''}<div class="boss"><small>▲ Boss detected</small>MECHA CAKE &nbsp; LV. +1</div></div>`,'home')}
-function start(i=-1){edit=i;v=votes[i]?structuredClone(votes[i]):{name:'',a:0,d:[],f:-1,r:-1,custom:'',place:''};page(0)}
+function start(i=-1){edit=i;v=votes[i]?structuredClone(votes[i]):{name:'',a:0,d:[],g:[],f:-1,r:-1,custom:'',place:''};v.g=picked(v);page(0)}
 const avatar=i=>`<i class="avatar" style="--x:${i%4*100/3}%;--z:${i>3?100:0}%"></i>`
 const pick=(yes,fn,txt,label='')=>`<button class="pick ${yes?'on':''}" aria-pressed="${yes}" ${label?'aria-label="'+label+'"':''} onclick="${fn}">${txt}</button>`
 function page(n){show(`<div class="steps">${['Identity','Dates','Food','Restaurant'].map((s,i)=>`<div class="${i<=n?'done':''}">0${i+1} ${s}</div>`).join('')}</div><h2>${['Identify yourself','When can you deploy?','Choose your loadout','Choose the battlefield'][n]}</h2><div id="form"></div><div class="error" id="error" role="alert"></div><div class="actions"><button onclick="${n?'page('+(n-1)+')':'home()'}">Back</button><button class="cta" onclick="next(${n})">${['Next · Dates','Next · Food','Next · Restaurant',edit<0?'Submit vote':'Save changes'][n]} ❯</button></div>`)
@@ -73,10 +76,19 @@ function calendar(read){return days.map((day,i)=>(i===0||day.getMonth()!==days[i
 function total(){$('total').textContent=v.d.length+' of 36 selected'+(v.d.length===36?' · The cake fears you.':v.d.length===1?' · Secret missions, Commander?':'')}
 function toggle(b,k){v.d=v.d.includes(k)?v.d.filter(x=>x!==k):[...v.d,k];mark(b,v.d.includes(k));total()}
 function bulk(i){if(i===4)v.d=[];document.querySelectorAll('.row button').forEach((b,k)=>{if(i<4&&(i<2?k%2===i:(k>>1)%2===i-2)&&!v.d.includes(k))v.d.push(k);mark(b,v.d.includes(k))});total()}
-function options(n){let f=n===2,a=f?v.f:v.r,list=f?food.map((s,i)=>s+'|'+slogans[i]):[...places[v.f],'Other|Suggest your own restaurant'],field=f?'custom':'place'
-$('form').innerHTML=`<p>${f?'Pick one cuisine for the squad.':esc(cuisine(v))+' · Pick one restaurant or leave it open.'}</p><div class="grid two">${list.map((s,i)=>{let [title,desc]=s.split('|');return pick(a===i,`choose(${n},${i})`,title+'<span>'+desc+'</span>')}).join('')}</div>${a===list.length-1?`<input aria-label="Other choice" maxlength="70" placeholder="Type your ${f?'cuisine':'restaurant'}" value="${esc(v[field])}" oninput="v.${field}=this.value">`:''}`}
-function choose(n,i){if(n===2){if(v.f!==i){v.r=-1;v.place=''}v.f=i}else v.r=v.r===i?-1:i;options(n);$('error').textContent='';document.querySelectorAll('.pick')[i].focus({preventScroll:true})}
-const cuisine=x=>x.f===8?x.custom.trim():food[x.f],restaurant=x=>x.r<0?'':places[x.f][x.r]?.split('|')[0]||x.place.trim()
+/* g = every food picked. r = one restaurant, listed under food f. Votes from before g existed have only f. */
+const picked=x=>x.g||(x.f<0?[]:[x.f])
+const cuisines=x=>picked(x).map(i=>i===8?x.custom.trim():food[i]).filter(Boolean),cuisine=x=>cuisines(x).join(', ')
+const restaurant=x=>x.r<0?'':places[x.f][x.r]?.split('|')[0]||x.place.trim(),otherPlace=x=>x.r>=0&&x.r===places[x.f].length
+function options(n){let card=(yes,fn,s)=>{let [title,desc]=s.split('|');return pick(yes,fn,title+'<span>'+desc+'</span>')}
+let input=(field,what)=>`<input aria-label="Other choice" maxlength="70" placeholder="Type your ${what}" value="${esc(v[field])}" oninput="v.${field}=this.value">`
+if(n===2)$('form').innerHTML=`<p>Pick every cuisine you like.</p><div class="grid two">${menu.map(i=>card(v.g.includes(i),`chooseFood(${i})`,food[i]+'|'+slogans[i])).join('')}</div>${v.g.includes(8)?input('custom','cuisine'):''}`
+else $('form').innerHTML=`<p>${esc(cuisine(v))} · Pick one restaurant or leave it open.</p>${v.g.filter(f=>places[f].length).map(f=>(v.g.length>1?'<h3>'+food[f]+'</h3>':'')+`<div class="grid two">${places[f].map((s,i)=>card(v.f===f&&v.r===i,`choosePlace(this,${f},${i})`,s)).join('')}</div>`).join('')}${v.g.length>1?'<h3>Somewhere else</h3>':''}<div class="grid two">${card(otherPlace(v),`choosePlace(this,${v.g[0]},${places[v.g[0]].length})`,'Other|Suggest your own restaurant')}</div>${otherPlace(v)?input('place','restaurant'):''}`}
+function refresh(n,i){options(n);$('error').textContent='';document.querySelectorAll('.pick')[i].focus({preventScroll:true})}
+function chooseFood(i){const other=otherPlace(v);v.g=v.g.includes(i)?v.g.filter(x=>x!==i):[...v.g,i].sort((a,b)=>menu.indexOf(a)-menu.indexOf(b))
+if(other&&v.g.length){v.f=v.g[0];v.r=places[v.f].length}else if(v.r<0||!v.g.includes(v.f)){v.f=v.g.length?v.g[0]:-1;v.r=-1}
+refresh(2,menu.indexOf(i))}
+function choosePlace(b,f,i){const at=[...document.querySelectorAll('.pick')].indexOf(b),same=i===places[f].length?otherPlace(v):v.f===f&&v.r===i;v.f=same?v.g[0]:f;v.r=same?-1:i;refresh(3,at)}
 async function next(n){
 if(busy)return
 let err=s=>{$('error').textContent=s;if(n===0){$('nick').setAttribute('aria-invalid','true');$('nick').focus();$('nick').scrollIntoView({block:'center'})}}
@@ -85,7 +97,8 @@ v.name=v.name.trim()
 if(!n&&!v.name)return err('Enter a nickname first.')
 if(!n&&votes.some((x,i)=>i!==edit&&x.name.toLowerCase()===v.name.toLowerCase()))return err('Callsign taken. Use a different name or edit your vote in Results.')
 if(n===1&&!v.d.length)return err('Choose at least one lunch or dinner.')
-if(n===2&&!cuisine(v))return err('Pick a cuisine or type your own.')
+if(n===2&&!v.g.length)return err('Pick at least one cuisine.')
+if(n===2&&v.g.includes(8)&&!v.custom.trim())return err('Type your cuisine or deselect Other.')
 if(n<3)return page(n+1)
 if(v.r>=0&&!restaurant(v))return err('Enter a restaurant or deselect Other.')
 if(online){busy=true;const b=document.querySelector('.actions .cta');b.disabled=true;b.textContent='Saving...';let r
@@ -100,11 +113,11 @@ show(`<small>★★★ &nbsp; Mission clear</small><h2>Happy birthday, <em>Nalon
 $('fx').innerHTML=Array.from({length:90},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#ffd633','#69edff','#ff6879'][i%3]};animation-delay:${Math.random()}s"></i>`).join('');setTimeout(()=>$('fx').replaceChildren(),3800)}
 const who=k=>votes.filter(x=>x.d.includes(k)),names=a=>a.map(x=>esc(x.name)).join(', ')
 function reveal(b,k){let open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!open);b.innerHTML=meal[k%2]+' · '+who(k).length+(open?'':'<span class="hint">'+(names(who(k))||'No votes')+'</span>')}
-function groups(fn,base=[]){let m=new Map(base.map(x=>[x.toLowerCase(),[x,[]]]));votes.forEach(x=>{let s=fn(x);if(!s)return;let k=s.toLowerCase();if(!m.has(k))m.set(k,[s,[]]);m.get(k)[1].push(x)});return [...m.values()].sort((a,b)=>b[1].length-a[1].length)}
+function groups(fn,base=[]){let m=new Map(base.map(x=>[x.toLowerCase(),[x,[]]]));votes.forEach(x=>[fn(x)].flat().forEach(s=>{if(!s)return;let k=s.toLowerCase();if(!m.has(k))m.set(k,[s,[]]);let l=m.get(k)[1];if(!l.includes(x))l.push(x)}));return [...m.values()].sort((a,b)=>b[1].length-a[1].length)}
 function results(){
 if(!loaded)return show('<small>Squad report</small><h2>Loading votes...</h2>','results')
 if(!votes.length)return show('<small>Squad report</small><h2>No votes yet</h2><p>Be the first to take on the cake.</p><button class="cta" onclick="start()">Start mission ❯</button>','results')
-let dates=Array.from({length:36},(_,i)=>[slot(i),who(i)]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length),foods=groups(cuisine,food.slice(0,8)),venues=groups(restaurant)
+let dates=Array.from({length:36},(_,i)=>[slot(i),who(i)]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length),foods=groups(cuisines,menu.slice(0,-1).map(i=>food[i])),venues=groups(restaurant)
 let top=a=>a.filter(x=>x[1].length===a[0][1].length).map(x=>esc(x[0])).join(' / ')
 let rank=a=>a.map(([s,l])=>`<div class="rank" style="--w:${100*l.length/votes.length}%"><div class="line"><b>${esc(s)}</b>${l.length} / ${votes.length}</div><span class="hint">${names(l)}</span></div>`).join('')
 show(`<small>Squad report · 2027</small><h2>${dates[1]?.[1].length===dates[0][1].length?'Tied dates':'Leading date'}</h2><strong>${top(dates)}</strong><p>${dates[0][1].length} of ${votes.length} available · Favorite food — ${top(foods)}</p><button class="cta" onclick="start()">New voter +</button><h3>Date ranking</h3>${rank(dates)}<h3>Food fight</h3>${rank(foods)}<h3>Restaurant battle</h3>${rank(venues)||'No restaurant picked yet.'}<details><summary>Every date · Tap a count for names</summary>${calendar(true)}</details><h3>The squad</h3>${votes.map((x,i)=>`<div class="line rank">${avatar(x.a)}<b>${esc(x.name)}<span class="hint">${x.d.length} slots · ${esc(cuisine(x))} · ${esc(restaurant(x)||'Open')}</span></b><button onclick="start(${i})">Change picks</button><button onclick="removeVote(${i})">Remove</button></div>`).join('')}`,'results')}
