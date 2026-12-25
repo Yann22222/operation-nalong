@@ -1,0 +1,115 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>Operation Nalong • Birthday Quest</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e18;color:white;font:16px Arial,sans-serif;--y:#ffda32;--c:#71efff}body:before{content:'';position:fixed;inset:0;background:linear-gradient(90deg,#080e18ed,#080e1888)}body.home:before{background:linear-gradient(0deg,#050b15dd,transparent 24%),linear-gradient(90deg,#040b18a6,transparent 65%)}
+header,footer,nav,.line,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}header,footer{padding:0 5vw;background:#080e18da;border-bottom:1px solid #ffffff30}header{height:74px}footer{min-height:44px;border-top:1px solid #ffffff29;font-size:12px;color:#bcc8d7}body{display:flex;flex-direction:column;min-height:100svh}main{flex:1;display:grid;align-items:center}button,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:#213047;padding:13px 17px;font-weight:700;transition:.18s}button:hover{filter:brightness(1.23);box-shadow:inset 0 0 0 1px var(--c)}button:active{transform:scale(.97)}button:focus-visible,input:focus{outline:3px solid var(--c);outline-offset:2px}.brand,nav button{background:none;padding:0;display:flex;align-items:center;gap:10px;letter-spacing:1px}.brand{font:bold italic 20px Arial;letter-spacing:-.8px}.brand svg{width:47px;fill:var(--y)}nav{gap:24px}nav button{font-size:13px;color:#c1cbda;height:73px;border-bottom:3px solid transparent}nav .active{border-color:var(--y);color:var(--y)}nav b{background:#344457;color:white;padding:3px 7px;font-size:11px}.hero{padding:6vh 0 6vh 7vw;position:relative}.tag,small,footer strong,.steps{font:bold 12px Consolas,monospace;text-transform:uppercase;letter-spacing:2px;color:var(--c)}.tag{display:flex;align-items:center;gap:13px}.tag:before{content:'';width:45px;height:11px;transform:skew(-25deg);background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 9px)}h1,h2,h3{margin:0;text-transform:uppercase;font-family:Impact,'Arial Black',sans-serif;font-weight:100;font-style:italic}h1{font-size:min(9.8vw,16vh);line-height:.94;letter-spacing:-.03em;margin:24px 0;transform:scaleX(.85);transform-origin:left;width:max-content;text-shadow:0 6px 0 #0005}em{color:var(--y)}p{line-height:1.55;color:#dfe7f1}.hero p{max-width:min(410px,39vw);font-size:clamp(16px,1.35vw,21px);text-shadow:0 1px 6px black;margin:0 0 32px}.cta{background:linear-gradient(110deg,#ffe962,#ffcc13);color:#101725;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%);font:bold italic 18px Arial;padding:17px 26px;text-transform:uppercase}.hero .cta{width:min(350px,85vw);font-size:21px;display:flex;justify-content:space-between;padding:21px 25px}.cta span{letter-spacing:-3px}.link{background:none;color:#deecfc;font-size:14px;padding:15px 8px}.boss{position:absolute;bottom:1vh;right:5vw;background:#07111ee8;padding:11px 18px;border-left:4px solid #ff515a;font-weight:800;font-style:italic}.boss small{color:#ff8289;display:block;font-size:10px;margin-bottom:5px}.boss:after{content:'';display:block;height:4px;margin-top:6px;background:repeating-linear-gradient(90deg,#ff505d 0 17px,transparent 17px 19px)}
+section{margin:28px auto;width:min(810px,94vw);background:#0a1424f5;border:1px solid #597086;padding:clamp(16px,3vw,34px);box-shadow:0 15px 70px #0006;border-top:3px solid var(--c)}section,.hero{animation:enter .35s ease-out}@keyframes enter{from{opacity:0;transform:translateY(10px)}}h2{font-size:clamp(30px,5vw,50px);line-height:1.1;margin:15px 0}h3{font:900 italic 19px Arial;color:var(--y);margin:22px 0 11px}.steps{display:flex;gap:5px;margin-bottom:25px}.steps div{flex:1;border-bottom:4px solid;padding-bottom:9px;color:#8496ae;letter-spacing:0}.steps .done{color:var(--y)}input{width:100%;border:1px solid #526581;background:#101c30;padding:14px;margin:9px 0 14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.pick{border:1px solid #425975;padding:8px;background:linear-gradient(140deg,#293a52,#152239);font-size:14px;position:relative}.pick.on{border-color:var(--y);background:#483f1c;color:#ffe864;box-shadow:inset 0 0 0 1px var(--y)}.pick.on:after{content:'✓';position:absolute;right:0;top:0;background:var(--y);color:#111;padding:1px 4px}.avatar{display:block;background-image:url(fighters.jpg);background-position:var(--x) var(--z);background-size:400% 200%;aspect-ratio:1;margin-bottom:7px}.actions{margin-top:23px;border-top:1px solid #425268;padding-top:17px}.tools{display:flex;flex-wrap:wrap;gap:5px}.tools button,.row button{font-size:13px;padding:11px}.row{margin:6px 0}.row>*{flex:1}.two{grid-template-columns:1fr 1fr}.two button{text-align:left;padding:17px}.two span,.hint{display:block;font-weight:400;color:#c7d3e3;font-size:13px;margin-top:6px;line-height:1.4}.error{color:#ff9797}.rank{padding:12px;margin:6px 0;background:linear-gradient(90deg,#164456 var(--w),#17253a var(--w))}.line{flex-wrap:wrap}.line .avatar{width:55px;margin:0}.line b{flex:1}details{margin:15px 0;background:#152338;padding:14px}summary{cursor:pointer;font-weight:bold}#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}#fx i{position:absolute;width:8px;height:15px;animation:fall 2.6s linear forwards}@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:740px){body.home:before{background:linear-gradient(0deg,#070e1b 0% 33%,transparent 65%)}header{height:56px}.brand{font-size:15px;gap:5px}.brand svg{width:30px}nav{gap:12px}nav button{height:55px;font-size:11px;gap:4px}.hero{padding:40svh 6vw 15px}.boss,footer strong{display:none}h1{font-size:clamp(60px,17vw,90px);margin:12px 0}.hero p{max-width:430px;font-size:15px;margin-bottom:16px}.hero .cta{padding:16px 20px}.tag{font-size:10px}.steps{font-size:10px}.grid{gap:6px}.pick{padding:4px;font-size:11px}.two button{padding:12px;font-size:14px}.cta{font-size:15px;padding:15px}.row{font-size:14px}.actions{flex-wrap:wrap}footer{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fx{display:none}}
+h1,h2{font-weight:900;overflow-wrap:anywhere}body{overflow-wrap:anywhere}h1{letter-spacing:-.05em}main{grid-template-columns:100%}.hero{overflow:hidden}@media(min-width:741px){body.home:before{background-position:65% 22%}}@media(max-width:740px){h1{font-size:min(16vw,90px)}} 
+body{isolation:isolate}body:before{z-index:-1;pointer-events:none}#scene{pointer-events:none}header,main,footer{position:relative;z-index:0}input::placeholder{color:#9baeca}#nick[aria-invalid=true]{border-color:#ff9797}#error:not(:empty){margin:6px 0 12px}
+#scene{position:fixed;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 25%}
+body:before{background:linear-gradient(90deg,#050e1dbd,#050e1d66)}
+body.home:before{background:linear-gradient(0deg,#050b15ca,transparent 23%),linear-gradient(90deg,#040b188a,transparent 55%)}
+h1,h2{font-family:Impact,"Arial Black",sans-serif;font-weight:400;letter-spacing:.012em;line-height:1.03;font-synthesis:style}
+h1{font-size:min(10vw,15vh);transform:skewX(-9deg) scaleX(.94);font-style:normal}
+section{background:#0a1424ec}
+@media(max-width:740px){
+#scene{height:59svh;object-position:82% top}
+body.home:before{background:linear-gradient(180deg,transparent 25svh,#070e1b 58svh)}
+h1{font-size:16vw}.hero{padding-top:37svh}
+}
+h1 em{font-style:normal}.pick.on:after{z-index:1}</style>
+<body class="home"><img id="scene" alt="" src="hero.jpg"><header><button class="brand" onclick="home()"><svg viewBox="0 0 60 44"><path d="M0 4h19l11 22L41 4h19l-7 8h-8L30 41 15 12H7zm9 12h5l9 18zm42 0h-5l-9 18zM24 5h12l-6 13z"/></svg>OPERATION NALONG</button><nav><button id="vote" onclick="home()">VOTE</button><button id="res" onclick="results()">RESULTS <b id="count"></b></button></nav></header><main id="app"></main><footer><span id="status">● &nbsp; Test mode · Votes stay in this browser only.</span><strong>ARK &nbsp; // &nbsp; SPECIAL OPERATIONS</strong></footer><div id="fx"></div><script>const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const fighters=['Red Vanguard','Neko Sniper','Sleepy Tactician','Masked Rogue','Idol Gunner','Crimson Ace','Snack Medic','Party Bomber']
+const quips=['Charges at the buffet.','Can spot the last dumpling from orbit.','Wake me when the cake lands.','Disappears before the dishes.','Turns every toast into karaoke.','Takes the spicy challenge personally.','Revives allies with emergency fries.','Confetti first. Questions later.']
+const food=['Japanese','Mexican','Burger','BBQ','Pizza','Korean','Thai','Indian','Other']
+const slogans=['Itadakimasu!','Taco no jutsu','Two hands, no shame','Giant manga meat','The power of cheese','Kimchi, final form','Spice level: regret','Naan shall pass','Name your craving']
+const places=[
+["Pabu Izakaya|SF · Financial District · Izakaya & sushi","Okane|SF · SoMa · Casual izakaya","Sushi Hon|SF · Mission · Sushi","Mokutanya|Burlingame · Semi-private rooms"],
+["Tropisueño|SF · SoMa · Tacos & cocktails","Flores|SF · Cow Hollow · Regional Mexican","Los Moles|Emeryville · Mole specialties","El Buen Comer|SF · Mission · Homestyle stews"],
+["Beep's Burgers|SF · Ocean Avenue · Burgers & shakes","Hyphy Burger|Oakland · West Grand · Smash burgers","Gott's Roadside|SF · Ferry Building · Burgers by the bay","Perry's|SF · Union Street · Sit-down classic"],
+["Fikscue|Alameda · Texas meets Indonesia","Baby Blues BBQ|SF · Mission Street · Ribs and sides","Capelo's Barbecue|Redwood City · Texas brisket","Smokin Woods BBQ|Oakland · Temescal · Smoked meats"],
+["Tony's Pizza Napoletana|SF · North Beach · Multiple styles","Zachary's Chicago Pizza|Oakland · College Avenue · Deep dish","Square Pie Guys|SF & Oakland · Crispy square pies","A Slice of New York|San Jose · New York slices"],
+["Han Il Kwan|SF · Richmond · BBQ and classics","San Ho Won|SF · Mission · Book ahead","Ohgane|Oakland · Broadway · BBQ","10 Butchers|Sunnyvale · Tableside grilling"],
+["Farmhouse Kitchen|Oakland · Jack London Square · Festive Thai","Kin Khao|SF · Union Square · Inventive Thai","Nari|SF · Japantown · Dinner","Prik Hom|San Francisco · Modern Thai"],
+["ROOH|SF · SoMa · Indian & cocktails","Tiya|SF · Marina · Modern Indian","Amber India|San Francisco · North Indian","Ajanta|Berkeley · Regional Indian"],[]]
+const days=Array.from({length:18},(_,i)=>new Date(2027,0,16+7*Math.floor(i/2)+i%2)),months=['January','February','March'],meal=['Lunch','Dinner']
+const date=i=>days[i].toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),slot=i=>date(i>>1)+' · '+meal[i%2]
+const key='operation-nalong-v1'
+let votes=[],v,edit=-1,last=-1,view='home',busy=false,loaded=false,mine=''
+/* Votes live in the Google project (Code.gs). Sent without cookies, so it works whatever Google accounts are signed in. */
+const API='https://script.google.com/macros/s/AKfycbyaY-2-G0LNkwySlo_8Wl27ISae9qRM-BjTi204FT8bAuLSXahJfcJsfSu1lAfspBBBqg/exec'
+const online=true,low=s=>String(s).trim().toLowerCase()
+const call=(fn,...args)=>fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({fn,args})}).then(r=>r.json())
+const remember=n=>{mine=n;try{localStorage.setItem(key+'-me',n)}catch{}}
+try{mine=localStorage.getItem(key+'-me')||''}catch{}
+if(!online){loaded=true;try{({votes,last}=JSON.parse(localStorage.getItem(key))||{votes:[],last:-1})}catch{}}
+function take(list){votes=list;loaded=true;last=mine?votes.findIndex(x=>low(x.name)===low(mine)):-1;$('count').textContent=votes.length}
+const live=ok=>{$('status').textContent=ok?'● \u00a0 Live · Everyone sees the results.':'● \u00a0 Connection problem. Trying again soon.'}
+async function load(){if(busy)return;try{const old=JSON.stringify(votes),first=!loaded,list=await call('getVotes');live(true);if(busy||(view==='quiz'&&!first))return
+take(list);if(view==='quiz'||(!first&&JSON.stringify(list)===old))return
+const y=window.scrollY,open=document.querySelector('details')?.open;if(view==='home')home();else results()
+if(open&&document.querySelector('details'))document.querySelector('details').open=true;window.scrollTo(0,y)}catch{live(false)}}
+function storeVotes(){try{localStorage.setItem(key,JSON.stringify({votes,last}))}catch{$('status').textContent='Storage unavailable. Votes last until you reload.'}}
+function show(html,mode=''){
+document.body.className=mode;view=mode||'quiz';$('count').textContent=votes.length;$('vote').className=mode==='results'?'':'active';$('res').className=mode==='results'?'active':''
+$('app').innerHTML=mode==='home'?html:'<section>'+html+'</section>';window.scrollTo(0,0)}
+function home(){show(`<div class="hero"><div class="tag">Special event &nbsp; &#47;&#47; &nbsp; 2027</div><h1>NALONG’S<br><em>BIRTHDAY</em></h1><p>Commander, a giant cake has breached the perimeter. Pick your free weekends and choose where the squad eats before it strikes.</p><button class="cta" onclick="start(last)">${votes[last]?'Change my vote':'Start mission'} <span>❯❯❯</span></button><button class="link" onclick="results()">View results &nbsp; ↗</button>${votes[last]?'<button class="link" onclick="start()">Vote as someone else</button>':''}<div class="boss"><small>▲ Boss detected</small>MECHA CAKE &nbsp; LV. +1</div></div>`,'home')}
+function start(i=-1){edit=i;v=votes[i]?structuredClone(votes[i]):{name:'',a:0,d:[],f:-1,r:-1,custom:'',place:''};page(0)}
+const avatar=i=>`<i class="avatar" style="--x:${i%4*100/3}%;--z:${i>3?100:0}%"></i>`
+const pick=(yes,fn,txt,label='')=>`<button class="pick ${yes?'on':''}" aria-pressed="${yes}" ${label?'aria-label="'+label+'"':''} onclick="${fn}">${txt}</button>`
+function page(n){show(`<div class="steps">${['Identity','Dates','Food','Restaurant'].map((s,i)=>`<div class="${i<=n?'done':''}">0${i+1} ${s}</div>`).join('')}</div><h2>${['Identify yourself','When can you deploy?','Choose your loadout','Choose the battlefield'][n]}</h2><div id="form"></div><div class="error" id="error" role="alert"></div><div class="actions"><button onclick="${n?'page('+(n-1)+')':'home()'}">Back</button><button class="cta" onclick="next(${n})">${['Next · Dates','Next · Food','Next · Restaurant',edit<0?'Submit vote':'Save changes'][n]} ❯</button></div>`)
+if(n===0){$('form').innerHTML=`<label>Your nickname<input id="nick" type="text" autocomplete="nickname" enterkeyhint="next" aria-describedby="error" maxlength="32" placeholder="Enter your nickname" value="${esc(v.name)}" ></label><small>Choose your fighter</small><p id="quip"></p><div class="grid">${fighters.map((s,i)=>pick(v.a===i,'fighter('+i+')',avatar(i)+s)).join('')}</div>`;fighter(v.a)
+const nick=$('nick')
+nick.closest('label').after($('error'))
+nick.addEventListener('input',()=>{v.name=nick.value;nick.removeAttribute('aria-invalid');$('error').textContent=''})
+nick.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();next(0)}})
+nick.focus({preventScroll:true})}
+if(n===1){$('form').innerHTML='<p>Select every lunch or dinner you can make in 2027.</p><div class="tools">'+['All lunches','All dinners','All Saturdays','All Sundays','Clear'].map((s,i)=>`<button onclick="bulk(${i})">${s}</button>`).join('')+'</div><p id="total" aria-live="polite"></p>'+calendar(false);total()}
+if(n>1)options(n)}
+function fighter(i){v.a=i;$('quip').textContent=fighters[i]+' · '+quips[i];document.querySelectorAll('.pick').forEach((b,j)=>mark(b,i===j))}
+function mark(b,state){b.classList.toggle('on',state);b.setAttribute('aria-pressed',state)}
+function calendar(read){return days.map((day,i)=>(i===0||day.getMonth()!==days[i-1].getMonth()?'<h3>'+months[day.getMonth()]+'</h3>':'')+`<div class="row"><b>${date(i)}</b>`+meal.map((m,j)=>{let k=i*2+j;return read?`<button aria-expanded="false" onclick="reveal(this,${k})">${m} · ${who(k).length}</button>`:pick(v.d.includes(k),'toggle(this,'+k+')',m,slot(k))}).join('')+'</div>'+(i===6?'<small>Lunar New Year · Double feast?</small>':i===9?'<small>Valentine’s Day · Choose wisely.</small>':'')).join('')}
+function total(){$('total').textContent=v.d.length+' of 36 selected'+(v.d.length===36?' · The cake fears you.':v.d.length===1?' · Secret missions, Commander?':'')}
+function toggle(b,k){v.d=v.d.includes(k)?v.d.filter(x=>x!==k):[...v.d,k];mark(b,v.d.includes(k));total()}
+function bulk(i){if(i===4)v.d=[];document.querySelectorAll('.row button').forEach((b,k)=>{if(i<4&&(i<2?k%2===i:(k>>1)%2===i-2)&&!v.d.includes(k))v.d.push(k);mark(b,v.d.includes(k))});total()}
+function options(n){let f=n===2,a=f?v.f:v.r,list=f?food.map((s,i)=>s+'|'+slogans[i]):[...places[v.f],'Other|Suggest your own restaurant'],field=f?'custom':'place'
+$('form').innerHTML=`<p>${f?'Pick one cuisine for the squad.':esc(cuisine(v))+' · Pick one restaurant or leave it open.'}</p><div class="grid two">${list.map((s,i)=>{let [title,desc]=s.split('|');return pick(a===i,`choose(${n},${i})`,title+'<span>'+desc+'</span>')}).join('')}</div>${a===list.length-1?`<input aria-label="Other choice" maxlength="70" placeholder="Type your ${f?'cuisine':'restaurant'}" value="${esc(v[field])}" oninput="v.${field}=this.value">`:''}`}
+function choose(n,i){if(n===2){if(v.f!==i){v.r=-1;v.place=''}v.f=i}else v.r=v.r===i?-1:i;options(n);$('error').textContent='';document.querySelectorAll('.pick')[i].focus({preventScroll:true})}
+const cuisine=x=>x.f===8?x.custom.trim():food[x.f],restaurant=x=>x.r<0?'':places[x.f][x.r]?.split('|')[0]||x.place.trim()
+async function next(n){
+if(busy)return
+let err=s=>{$('error').textContent=s;if(n===0){$('nick').setAttribute('aria-invalid','true');$('nick').focus();$('nick').scrollIntoView({block:'center'})}}
+if(n===0)v.name=$('nick').value
+v.name=v.name.trim()
+if(!n&&!v.name)return err('Enter a nickname first.')
+if(!n&&votes.some((x,i)=>i!==edit&&x.name.toLowerCase()===v.name.toLowerCase()))return err('Callsign taken. Use a different name or edit your vote in Results.')
+if(n===1&&!v.d.length)return err('Choose at least one lunch or dinner.')
+if(n===2&&!cuisine(v))return err('Pick a cuisine or type your own.')
+if(n<3)return page(n+1)
+if(v.r>=0&&!restaurant(v))return err('Enter a restaurant or deselect Other.')
+if(online){busy=true;const b=document.querySelector('.actions .cta');b.disabled=true;b.textContent='Saving...';let r
+try{r=await call('saveVote',JSON.stringify(v),edit<0?'':votes[edit].name)}catch{r={error:'net'}}
+busy=false
+if(r.error){if(r.error==='taken'){page(0);return err('Callsign taken. Use a different name or edit your vote in Results.')}
+b.disabled=false;b.textContent=edit<0?'Submit vote ❯':'Save changes ❯'
+return err(r.error==='full'?'The squad is full.':'Could not save. Check your connection and try again.')}
+remember(v.name);take(r.votes);live(true)
+}else{last=edit<0?votes.length:edit;votes[last]=structuredClone(v);storeVotes()}
+show(`<small>★★★ &nbsp; Mission clear</small><h2>Happy birthday, <em>Nalong!</em></h2><div class="line">${avatar(v.a)}<b>${esc(v.name)} · Vote saved</b></div><p>${v.d.length} meal slots · ${esc(cuisine(v))} · ${esc(restaurant(v)||'Any restaurant')}</p><p>The cake has requested backup. Bring forks.</p><div class="actions"><button onclick="start()">Next voter</button><button class="cta" onclick="results()">View results ❯</button></div>`)
+$('fx').innerHTML=Array.from({length:90},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#ffd633','#69edff','#ff6879'][i%3]};animation-delay:${Math.random()}s"></i>`).join('');setTimeout(()=>$('fx').replaceChildren(),3800)}
+const who=k=>votes.filter(x=>x.d.includes(k)),names=a=>a.map(x=>esc(x.name)).join(', ')
+function reveal(b,k){let open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!open);b.innerHTML=meal[k%2]+' · '+who(k).length+(open?'':'<span class="hint">'+(names(who(k))||'No votes')+'</span>')}
+function groups(fn,base=[]){let m=new Map(base.map(x=>[x.toLowerCase(),[x,[]]]));votes.forEach(x=>{let s=fn(x);if(!s)return;let k=s.toLowerCase();if(!m.has(k))m.set(k,[s,[]]);m.get(k)[1].push(x)});return [...m.values()].sort((a,b)=>b[1].length-a[1].length)}
+function results(){
+if(!loaded)return show('<small>Squad report</small><h2>Loading votes...</h2>','results')
+if(!votes.length)return show('<small>Squad report</small><h2>No votes yet</h2><p>Be the first to take on the cake.</p><button class="cta" onclick="start()">Start mission ❯</button>','results')
+let dates=Array.from({length:36},(_,i)=>[slot(i),who(i)]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length),foods=groups(cuisine,food.slice(0,8)),venues=groups(restaurant)
+let top=a=>a.filter(x=>x[1].length===a[0][1].length).map(x=>esc(x[0])).join(' / ')
+let rank=a=>a.map(([s,l])=>`<div class="rank" style="--w:${100*l.length/votes.length}%"><div class="line"><b>${esc(s)}</b>${l.length} / ${votes.length}</div><span class="hint">${names(l)}</span></div>`).join('')
+show(`<small>Squad report · 2027</small><h2>${dates[1]?.[1].length===dates[0][1].length?'Tied dates':'Leading date'}</h2><strong>${top(dates)}</strong><p>${dates[0][1].length} of ${votes.length} available · Favorite food — ${top(foods)}</p><button class="cta" onclick="start()">New voter +</button><h3>Date ranking</h3>${rank(dates)}<h3>Food fight</h3>${rank(foods)}<h3>Restaurant battle</h3>${rank(venues)||'No restaurant picked yet.'}<details><summary>Every date · Tap a count for names</summary>${calendar(true)}</details><h3>The squad</h3>${votes.map((x,i)=>`<div class="line rank">${avatar(x.a)}<b>${esc(x.name)}<span class="hint">${x.d.length} slots · ${esc(cuisine(x))} · ${esc(restaurant(x)||'Open')}</span></b><button onclick="start(${i})">Change picks</button><button onclick="removeVote(${i})">Remove</button></div>`).join('')}`,'results')}
+async function removeVote(i){if(!busy&&confirm('Remove the vote for '+votes[i].name+'?')){if(online){busy=true;try{take((await call('deleteVote',votes[i].name)).votes);live(true)}catch{live(false)}busy=false;return results()}votes.splice(i,1);if(last===i)last=-1;else if(last>i)last--;storeVotes();results()}}
+if(online)$('status').textContent='● \u00a0 Connecting...'
+home()
+if(online){load();setInterval(()=>{if(!document.hidden&&view!=='quiz')load()},15000)}
+</script></html>
